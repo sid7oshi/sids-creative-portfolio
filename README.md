@@ -36,6 +36,8 @@ npm run dev
 
 `npm test` builds the site and checks it in four screen sizes: errors, overflow, text size, accessibility, the player, the filters and the contact form.
 Set `CHROME_PATH` to use a browser you already have, or run `npx playwright install chromium` once.
+Keep the screen awake while they run: Chrome stops drawing when a Mac's display sleeps, and tests that wait for animation will time out.
+GitHub runs the same tests in Safari's engine (iPhone and Mac) and Firefox on every push.
 
 ## Change things
 
