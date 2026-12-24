@@ -1,0 +1,169 @@
+---
+import Base from '../layouts/Base.astro';
+import Player from '../components/Player.astro';
+import { url, links, films } from '../data/site';
+import voice from '../data/voice.json';
+const layers = [
+  ['Paper', 'Every episode sits on the same blueprint, so you know the show before you read a word.'],
+  ['Photo', 'Real photographs of real things. When I drew a prop instead, it looked fake.'],
+  ['Host', 'He’s an illustration. The voice drives his mouth, and he only shows up when he has something to say.'],
+  ['Headline', 'One idea on screen at a time.'],
+  ['Captions', 'Each word appears as it is spoken. The timing comes from the voice recording.'],
+  ['Sound', 'The music sits 22 decibels under the voice. A script checks that before I watch a single render.'],
+];
+const steps = [
+  ['Study', 'I give it a video I love. It counts the cuts, reads the colours and measures the sound.'],
+  ['Plan', 'It writes a brief with real targets, taken from the videos I picked.'],
+  ['Cut', 'It builds the edit with me in Premiere, After Effects and Blender.'],
+  ['Judge', 'It reviews the render and points to the exact second that drags. I say yes or no, and it remembers.'],
+];
+const eps = [
+  ['phones', 'The animation stuttered too much at 12 frames a second. It runs at 15 now.'],
+  ['gta', 'My professor said sources belong in the description. Every episode has carried them since.'],
+  ['wedding', 'I drew a wedding garland and it was the only thing that looked wrong. A photo of a real one fixed it.'],
+].map(([id, note]) => ({ ...films.find((f) => f.id === id)!, note }));
+const notes = [
+  ['6 December', 'It couldn’t count', 'I showed it a fast edit and it found 540 cuts a minute. The real number was 178. Screen recordings repeat frames, and it was counting the repeats.'],
+  ['6 December', 'The blogs were wrong', 'Everyone says GawxArt lifts his blacks. We measured four of his films. His shadows are deep. What makes him look soft is how gently the highlights fade.'],
+  ['7 December', 'Show your sources', 'A viral number about GTA 6 had no source at all. That became the episode.'],
+  ['8 December', 'The music was too loud', 'So I had it write a checker. If the music or an effect crowds a word, the render fails.'],
+  ['24 December', 'Version 0.2', 'It can research a topic, write titles and captions, and learn from how a post did. It never posts anything. I do that myself.'],
+];
+const jsonld = { '@context': 'https://schema.org', '@type': 'SoftwareSourceCode', name: 'Pastiche Studio', description: 'A video editor built on Claude Code that learns one editor’s taste.', codeRepository: links.pastiche, author: { '@type': 'Person', name: 'Sid Doshi' }, version: '0.2' };
+---
+<Base title="Pastiche Studio, an experiment by Sid Doshi" description="Pastiche Studio is a video editor that learns your taste. Sid Doshi is building it on Claude, in the open, and testing it on a faceless show called Knock On." theme="#cbd4eb" jsonld={jsonld}>
+  <header class="top light wrap">
+    <h1 class="big">Pastiche Studio</h1>
+    <a class="reel" href={links.knockon} data-film="phones" aria-label="Watch an episode made with Pastiche Studio"><img src={url('posters/phones.webp')} data-clip={url('clips/phones.mp4')} data-auto alt="" width="432" height="768" fetchpriority="high" /></a>
+    <div class="intro">
+      <p class="lead">A video editor that learns your taste. It runs on Claude. I’m building it in the open, and these are my notes.</p>
+      <a class="btn" href={links.pastiche}>Read the code</a>
+    </div>
+  </header>
+
+  <section class="apart light" data-apart aria-label="One frame, taken apart">
+    <div class="stage">
+      <div class="copy">
+        <div class="step on"><h2 class="big h2">This is one frame</h2><p class="lead">It’s from Knock On, the show I use to test the editor. Keep scrolling to open it.</p></div>
+        {layers.map(([n, t]) => <div class="step"><h2 class="big h2">{n}</h2><p class="lead">{t}</p></div>)}
+      </div>
+      <div class="scene" aria-hidden="true">
+        <div class="stack">
+          <div class="layer paper"><img src={url('img/blueprint.webp')} alt="" width="540" height="960" /></div>
+          <div class="layer photo"><img src={url('img/phone.webp')} alt="" width="380" height="716" loading="lazy" /></div>
+          <div class="layer host"><img src={url('img/host.webp')} alt="" width="620" height="1105" loading="lazy" /></div>
+          <div class="layer head"><span>YOUR NEXT <b>PHONE</b></span></div>
+          <div class="layer caps"><span>is going to <b>cost more</b></span></div>
+          <div class="layer wave"><svg viewBox="0 0 440 120" preserveAspectRatio="none">{voice.map((v, i) => <rect x={i * 10 + 2} y={60 - v * 56} width="6" height={v * 112} rx="3" />)}</svg></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="how dark section wrap" aria-labelledby="how">
+    <h2 id="how" class="big h2">How it works</h2>
+    <ol>{steps.map(([n, t]) => <li><h3 class="big">{n}</h3><p class="lead">{t}</p></li>)}</ol>
+  </section>
+
+  <section class="show section wrap" aria-labelledby="show" data-list>
+    <div class="head">
+      <h2 id="show" class="big h2">Then I test it on strangers</h2>
+      <p class="lead">Knock On follows one strange chain of cause and effect in fifty seconds. The topics are odd and the facts are checked. Each episode teaches the editor something.</p>
+    </div>
+    <ul>
+      {eps.map((f) => (
+        <li>
+          <a href={`https://www.youtube.com/watch?v=${f.yt}`} data-film={f.id}>
+            <span class="pic"><img src={url(`posters/${f.id}.webp`)} data-clip={url(`clips/${f.id}.mp4`)} alt="" width="432" height="768" loading="lazy" /></span>
+            <span class="big h3">{f.title}</span>
+          </a>
+          <p>{f.note}</p>
+        </li>
+      ))}
+    </ul>
+    <a class="btn" href={links.knockon}>Watch Knock On</a>
+  </section>
+
+  <section class="notes light section wrap" aria-labelledby="notes">
+    <h2 id="notes" class="big h2">Notes from the build</h2>
+    <ol>{notes.map(([d, t, b]) => <li><p class="when">{d}</p><h3 class="big h3">{t}</h3><p>{b}</p></li>)}</ol>
+    <p class="lead end">Next, I’m making it open source, so other editors can teach it their own taste. <a class="link" href={links.pastiche}>Follow it on GitHub</a></p>
+  </section>
+  <Player />
+</Base>
+
+<style>
+  .top { min-height: 100svh; display: grid; align-content: space-between; padding-top: clamp(28px, 4vw, 64px); padding-bottom: 116px; gap: 36px; }
+  .top h1 { font-size: clamp(92px, 26.5vw, 470px); line-height: .8; padding-top: .06em; }
+  .reel { position: relative; display: block; width: min(43vw, 300px); aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden; }
+  .reel :global(img), .reel :global(canvas) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  @media (min-width: 760px) and (min-aspect-ratio: 1) {
+    .top { grid-template-columns: 1fr auto; }
+    .top h1 { font-size: min(24.5vw, 40svh); }
+    .reel { width: auto; height: min(66svh, 44vw); }
+    .intro { grid-column: 1 / -1; }
+  }
+  .intro { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 28px; }
+  .intro p { max-width: 24em; font-weight: 600; }
+
+  .apart { height: 760svh; }
+  .stage { position: sticky; top: 0; height: 100svh; overflow: clip; display: grid; grid-template-columns: 1fr 1.7fr; align-items: center; padding-inline: var(--pad); }
+  .copy { display: grid; }
+  .step { grid-area: 1 / 1; align-self: center; opacity: 0; transform: translateY(28px); transition: opacity .3s, transform .6s var(--ease); visibility: hidden; }
+  .step.on { opacity: 1; transform: none; visibility: visible; transition-delay: .1s; }
+  .step p { margin-top: 18px; max-width: 16.5em; }
+  .scene { height: 100%; perspective: 2200px; display: grid; place-items: center; }
+  .stack { position: relative; height: min(78svh, 60vw); aspect-ratio: 9 / 16; transform-style: preserve-3d; container-type: size; }
+  .layer { position: absolute; inset: 0; border-radius: 3cqw; transition: opacity .35s, box-shadow .35s; will-change: transform; }
+  .layer:not(.paper) { box-shadow: 0 0 0 calc(var(--e, 0) * 2.5px) rgb(62 15 18 / .5); }
+  .layer.lit { box-shadow: 0 0 0 5px var(--wall); }
+  .head.lit, .caps.lit { background: #174a9c; }
+  .paper { overflow: hidden; } .paper img { width: 100%; height: 100%; object-fit: cover; }
+  .photo img { position: absolute; left: 9%; top: 26%; width: 43%; height: auto; rotate: -7deg; border-radius: 4cqw; }
+  .host { overflow: hidden; } .host img { position: absolute; right: -17%; bottom: -13%; width: 76%; height: auto; }
+  .head span { position: absolute; left: 0; right: 0; top: 13%; text-align: center; font-weight: 800; font-stretch: 75%; font-size: 14.5cqw; line-height: 1; letter-spacing: -.01em; color: #fff; }
+  .head b, .caps b { color: #f8dc3c; font-weight: inherit; }
+  .caps span { position: absolute; left: 9%; bottom: 12%; font-weight: 700; font-size: 7.4cqw; color: #fff; width: 44%; line-height: 1.12; }
+  .wave svg { position: absolute; left: 8%; right: 8%; top: 73%; width: 84%; height: 12%; fill: var(--wall); opacity: var(--e, 0); }
+  .head span, .caps span { text-shadow: 0 0 3cqw rgb(10 30 80 / .9), 0 0 1cqw rgb(10 30 80 / .9); }
+  @media (max-width: 700px), (max-aspect-ratio: 1) {
+    .stage { grid-template-columns: 1fr; grid-template-rows: 40svh 1fr; padding-top: 24px; }
+    .copy { align-self: start; } .step { align-self: start; }
+    .stack { height: min(46svh, 112vw); translate: 0 -6svh; }
+  }
+
+  .how h2 { color: var(--knit); }
+  .how ol { margin-top: clamp(40px, 6vw, 90px); }
+  .how li { display: grid; gap: 4px 48px; align-items: center; border-top: 2px solid rgb(170 185 230 / .25); padding-block: clamp(22px, 2.4vw, 40px); }
+  .how h3 { font-size: clamp(84px, 13vw, 230px); line-height: .84; padding-top: .08em; color: var(--white); }
+  .how .lead { max-width: 25em; }
+  @media (min-width: 900px) { .how li { grid-template-columns: 1fr 1fr; } }
+
+  .show { background: var(--wall); }
+  .show .head { display: grid; gap: 28px 60px; }
+  .show h2 { color: var(--knit); }
+  .show ul { display: grid; gap: 52px clamp(18px, 2.6vw, 44px); margin-block: clamp(44px, 5vw, 84px) clamp(40px, 5vw, 72px); }
+  .show li a { display: block; text-decoration: none; }
+  .show .h3 { display: block; margin: 20px 0 10px; }
+  .show a:hover .h3 { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; text-decoration-color: var(--lamp); }
+  .pic { position: relative; display: block; aspect-ratio: 9 / 16; overflow: hidden; border-radius: 10px; }
+  .pic :global(img), .pic :global(canvas) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  @media (min-width: 760px) { .show ul { grid-template-columns: repeat(3, 1fr); } .show li:nth-child(2) { margin-top: 7vw; } .show li:nth-child(3) { margin-top: 3vw; } }
+  @media (min-width: 900px) { .show .head { grid-template-columns: 1.2fr 1fr; align-items: end; } }
+
+  .notes ol { margin-top: clamp(40px, 6vw, 90px); }
+  .notes li { display: grid; gap: 8px 40px; padding-block: clamp(26px, 2.6vw, 42px); border-top: 3px solid var(--wall); }
+  .notes .when { font-weight: 700; }
+  .notes .end { max-width: 27em; margin-top: 40px; font-weight: 600; }
+  @media (min-width: 900px) { .notes li { grid-template-columns: 2fr 4fr 6fr; align-items: baseline; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .apart { height: auto; } .stage { position: static; height: auto; padding-block: 60px; }
+    .step { grid-area: auto; opacity: 1; transform: none; visibility: visible; margin-block: 24px; }
+    .stack { height: 520px; }
+  }
+</style>
+<script>
+  import '../scripts/apart';
+  import '../scripts/index';
+</script>

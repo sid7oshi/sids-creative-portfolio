@@ -1,0 +1,97 @@
+---
+import Base from '../layouts/Base.astro';
+import { links } from '../data/site';
+const social = [['YouTube', links.youtube], ['Knock On', links.knockon], ['Instagram', links.instagram], ['LinkedIn', links.linkedin], ['GitHub', links.github]];
+---
+<Base title="Hire Sid Doshi" description="Hire Sid Doshi for cinematography, video editing, faceless video or social media. Based in Pune, India." ask={false}>
+  <section class="top wrap">
+    <h1 class="big" aria-label="Chai or coffee?">
+      <button type="button" class="pick" data-pick="chai" aria-pressed="false">Chai</button>
+      <span class="or" aria-hidden="true">or</span>
+      <button type="button" class="pick" data-pick="coffee" aria-pressed="false">Coffee?</button>
+    </h1>
+    <p class="lead say" data-say aria-live="polite">Pick one. Then tell me what you’re making.</p>
+  </section>
+
+  <section class="light section wrap" aria-label="Contact">
+    <div class="cols">
+      <form data-form data-to={links.email} action={`mailto:${links.email}`} method="post" enctype="text/plain">
+        <label>Your name<input name="name" autocomplete="name" required /></label>
+        <fieldset>
+          <legend>What do you need?</legend>
+          {['Cinematography', 'Video editing', 'Faceless video', 'Social media', 'Someone full time'].map((n) => <label class="chip"><input type="checkbox" name="need" value={n} /><span>{n}</span></label>)}
+        </fieldset>
+        <label>What’s on your mind?<textarea name="message" rows="5" required></textarea></label>
+        <button class="btn" type="submit">Write the email</button>
+        <div class="sent" data-sent hidden>
+          <p><strong>Your email app should be open with the message ready.</strong> If nothing happened, use one of these.</p>
+          <p class="ways"><a class="link" data-gmail target="_blank" rel="noopener">Open it in Gmail</a><button type="button" class="link" data-copy>Copy the message</button></p>
+        </div>
+      </form>
+      <div class="direct">
+        <p class="lead">Or write to me directly.</p>
+        <p><a class="mail big" href={`mailto:${links.email}`}>sid.doshi.flame<wbr />@gmail.com</a></p>
+        <ul>{social.map(([n, h]) => <li><a class="big h3" href={h} rel="me noopener">{n}</a></li>)}</ul>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .top { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: clamp(24px, 3vw, 44px); padding-block: 40px 120px; background: var(--wall); }
+  .top h1 { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: .16em; font-size: clamp(110px, 20.4vw, 420px); line-height: .86; }
+  @media (max-aspect-ratio: 1) { .top h1 { justify-content: flex-start; font-size: min(35vw, 24svh); } .or { width: 40%; } }
+  .pick { padding: .08em 0 0; border: 0; background: none; font: inherit; letter-spacing: inherit; line-height: inherit; color: var(--lamp); cursor: pointer; font-stretch: 75%; transition: font-stretch .6s var(--ease), color .3s; }
+  .or { color: var(--knit); font-size: .5em; }
+  @media (hover: hover) { .pick:hover { color: #ffc676; } }
+  .top:has([aria-pressed='true']) [aria-pressed='false'] { color: var(--knit); }
+  .say { font-weight: 600; min-height: 2.6em; }
+
+  .cols { display: grid; gap: 80px clamp(40px, 7vw, 130px); }
+  @media (min-width: 960px) { .cols { grid-template-columns: 1.15fr 1fr; } }
+  form { display: grid; gap: 32px; justify-items: start; }
+  form > label, legend { font-weight: 800; font-stretch: 85%; font-size: clamp(24px, 2vw, 32px); width: 100%; }
+  form > label > :is(input, textarea) { display: block; width: 100%; margin-top: 10px; padding: 16px 18px 12px; border: 3px solid var(--wall); border-radius: 12px; background: var(--white); color: var(--ink); font-weight: 500; font-stretch: 100%; font-size: clamp(20px, 1.5vw, 24px); }
+  textarea { resize: vertical; }
+  fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; } legend { margin-bottom: 12px; padding: 0; }
+  .chip { cursor: pointer; position: relative; }
+  .chip input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .chip span { display: grid; place-items: center; min-height: 54px; padding: 5px 22px 0; border: 3px solid var(--wall); border-radius: 999px; font-weight: 700; }
+  .chip input:checked + span { background: var(--wall); color: var(--white); }
+  .chip input:focus-visible + span { outline: 4px solid var(--wall); outline-offset: 4px; }
+  .sent { border-top: 3px solid var(--wall); padding-top: 20px; } .ways { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 10px; }
+  button.link { background: none; border: 0; padding: 0; cursor: pointer; } .link { min-height: 44px; display: inline-flex; align-items: center; }
+  .mail { display: inline-block; font-size: clamp(38px, 4.1vw, 72px); line-height: .95; margin-top: 10px; text-decoration-thickness: 4px; text-underline-offset: 8px; }
+  .direct ul { margin-top: clamp(40px, 5vw, 72px); }
+  .direct li { border-top: 3px solid var(--wall); }
+  .direct li a { display: block; padding: 18px 0 12px; text-decoration: none; transition: font-stretch .5s var(--ease); }
+  .direct li a:hover, .direct li a:focus-visible { font-stretch: 112%; }
+</style>
+<script>
+  const picks = [...document.querySelectorAll<HTMLButtonElement>('[data-pick]')], say = document.querySelector('[data-say]')!;
+  const form = document.querySelector<HTMLFormElement>('[data-form]')!;
+  const area = form.elements.namedItem('name') as HTMLInputElement;
+  let drink = '';
+  const lines: Record<string, string> = { chai: 'Chai it is. Tell me what you’re making.', coffee: 'Coffee it is. Tell me what you’re making.' };
+  for (const b of picks) b.addEventListener('click', () => {
+    drink = b.dataset.pick!;
+    picks.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    say.textContent = lines[drink];
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setTimeout(() => { form.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' }); area.focus({ preventScroll: true }); }, 550);
+  });
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = new FormData(form), needs = d.getAll('need').join(', ');
+    const subject = `${drink ? (drink === 'chai' ? 'Chai' : 'Coffee') + ' with' : 'Hello from'} ${d.get('name')}`;
+    const body = `${d.get('message')}\n\n${needs ? `Looking for: ${needs}\n` : ''}${d.get('name')}`;
+    const q = `subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const box = form.querySelector<HTMLElement>('[data-sent]')!;
+    box.hidden = false;
+    box.querySelector<HTMLAnchorElement>('[data-gmail]')!.href = `https://mail.google.com/mail/?view=cm&to=${form.dataset.to}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const copy = box.querySelector<HTMLButtonElement>('[data-copy]')!;
+    copy.textContent = 'Copy the message';
+    copy.onclick = async () => { try { await navigator.clipboard.writeText(`To: ${form.dataset.to}\nSubject: ${subject}\n\n${body}`); copy.textContent = 'Copied'; } catch { copy.textContent = 'Copying is blocked here'; } };
+    const mail = Object.assign(document.createElement('a'), { href: `mailto:${form.dataset.to}?${q}`, hidden: true });
+    form.append(mail); mail.click(); mail.remove();
+  });
+</script>

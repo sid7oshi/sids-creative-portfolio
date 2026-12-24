@@ -1,0 +1,16 @@
+import { defineConfig, devices } from '@playwright/test';
+// CHROME_PATH lets you reuse a browser you already have instead of downloading one.
+const launchOptions = process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {};
+export default defineConfig({
+  testDir: 'tests',
+  fullyParallel: true,
+  reporter: 'list',
+  use: { baseURL: 'http://127.0.0.1:4399', launchOptions },
+  webServer: { command: 'node tests/serve.mjs 4399', url: 'http://127.0.0.1:4399/', reuseExistingServer: false },
+  projects: [
+    { name: 'desktop', use: { viewport: { width: 1440, height: 900 } } },
+    { name: 'laptop', use: { viewport: { width: 1280, height: 640 } } },
+    { name: 'phone', use: { ...devices['Pixel 7'], browserName: 'chromium' } },
+    { name: 'small phone', use: { viewport: { width: 360, height: 640 }, hasTouch: true, isMobile: true } },
+  ],
+});

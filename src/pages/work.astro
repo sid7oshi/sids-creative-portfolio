@@ -1,0 +1,98 @@
+---
+import Base from '../layouts/Base.astro';
+import Player from '../components/Player.astro';
+import { url, films, kinds, kindId } from '../data/site';
+const wide = films.filter((f) => f.shape === 'wide'), tall = films.filter((f) => f.shape === 'tall');
+/* corridor order: one wide, one tall, one wide, one tall */
+const lane = wide.flatMap((w, i) => (tall[i] ? [w, tall[i]] : [w]));
+const watch = (f: (typeof films)[number]) => `https://www.youtube.com/watch?v=${f.yt}`;
+const jsonld = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Films by Sid Doshi', itemListElement: films.map((f, i) => ({ '@type': 'ListItem', position: i + 1, url: watch(f), name: f.title })) };
+---
+<Base title="Work by Sid Doshi: films, ads, documentaries and faceless video" description="Fifteen films by Sid Doshi. Brand films, documentaries, event films, ads, vertical video and the Knock On faceless series." theme="#140809" jsonld={jsonld}>
+  <section class="fly" data-fly={lane.length} aria-label="Fly through the films">
+    <div class="view">
+      <h1 class="big" data-title>Work</h1>
+      <div class="space">
+        {lane.map((f, i) => (
+          <a class:list={['tile', f.shape]} href={watch(f)} data-film={f.id} data-i={i} data-title={f.title} data-line={f.line} aria-label={`Watch ${f.title}`}>
+            <img src={url(`stills/${f.id}-0.webp`)} data-full={url(`posters/${f.id}.webp`)} data-clip={url(`clips/${f.id}.mp4`)} alt="" width={f.shape === 'wide' ? 768 : 432} height={f.shape === 'wide' ? 432 : 768} />
+          </a>
+        ))}
+        {[1, 2].flatMap((n) => lane.map((f) => (
+          <a class:list={['tile extra', f.shape]} href={watch(f)} data-film={f.id} tabindex="-1" aria-hidden="true">
+            <img src={url(`stills/${f.id}-${n}.webp`)} alt="" width={f.shape === 'wide' ? 320 : 200} height={f.shape === 'wide' ? 180 : 356} />
+          </a>
+        )))}
+      </div>
+      <p class="hint lead" data-hint>Scroll to fly in</p>
+      <div class="now" data-now aria-hidden="true"><p class="big h3"></p><p></p></div>
+    </div>
+  </section>
+
+  <section class="index light" aria-labelledby="all" data-list>
+    <div class="wrap">
+      <h2 id="all" class="big h2">Every film</h2>
+      <div class="filter" role="group" aria-label="Show">
+        <button type="button" aria-pressed="true" data-kind="">Everything</button>
+        {kinds.map((k) => <button type="button" aria-pressed="false" data-kind={k.id}>{k.name}</button>)}
+      </div>
+      {[['Wide', wide], ['Tall', tall]].map(([name, list]) => (
+        <div class="shelf" data-shelf>
+          <h3 class="big h3">{name}</h3>
+          <ul class={(name as string).toLowerCase()}>
+            {(list as typeof films).map((f) => (
+              <li id={f.id} data-kind={kindId(f.kind)}>
+                <a href={watch(f)} data-film={f.id}>
+                  <span class="pic"><img src={url(`posters/${f.id}.webp`)} data-clip={url(`clips/${f.id}.mp4`)} loading="lazy" alt="" width={f.shape === 'wide' ? 768 : 432} height={f.shape === 'wide' ? 432 : 768} /></span>
+                  <span class="t">{f.title}</span>
+                </a>
+                <p>{f.line}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+  <Player />
+</Base>
+
+<style>
+  .fly { height: calc(160svh + var(--n, 15) * 58svh); background: var(--ink); }
+  .view { position: sticky; top: 0; height: 100svh; overflow: clip; perspective: 1000px; }
+  .view h1 { position: absolute; inset: 0; display: grid; place-items: center; font-size: clamp(170px, 43vw, 860px); color: #5b181c; line-height: 1; padding-top: .06em; }
+  .space { position: absolute; inset: 0; transform-style: preserve-3d; }
+  .tile { position: absolute; left: 50%; top: 50%; display: block; will-change: transform, opacity; overflow: hidden; border-radius: 10px; background: var(--wall-deep); visibility: hidden; }
+  .tile.wide { width: min(74vw, 118svh * .62, 860px); aspect-ratio: 16 / 9; }
+  .tile.tall { width: min(46vw, 74svh * .5625, 420px); aspect-ratio: 9 / 16; }
+  .tile :global(img), .tile :global(canvas) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hint { position: absolute; left: 0; right: 0; bottom: 104px; text-align: center; font-weight: 700; transition: opacity .4s; text-shadow: 0 0 22px var(--ink), 0 0 8px var(--ink); }
+  .now { position: absolute; left: var(--pad); bottom: 104px; max-width: min(30em, 60vw); opacity: 0; transition: opacity .3s; pointer-events: none; text-shadow: 0 0 22px var(--ink), 0 0 8px var(--ink); }
+  .now p + p { margin-top: 8px; }
+  .now.on { opacity: 1; }
+  @media (max-width: 700px) { .now { max-width: none; right: var(--pad); bottom: 92px; } .hint { bottom: 92px; } }
+  @media (prefers-reduced-motion: reduce) { .fly { height: auto; } .view { position: static; height: 60svh; } .space, .hint, .now { display: none; } }
+
+  .index { padding-block: clamp(80px, 10vw, 160px); min-height: 100svh; }
+  .filter { display: flex; flex-wrap: wrap; gap: 10px; margin-top: clamp(24px, 3vw, 44px); }
+  .filter button { min-height: 52px; padding: 6px 22px 2px; border: 3px solid var(--wall); border-radius: 999px; background: none; font-weight: 700; cursor: pointer; }
+  .filter button:hover { background: rgb(62 15 18 / .1); }
+  .filter button[aria-pressed='true'] { background: var(--wall); color: var(--white); }
+  .shelf { margin-top: clamp(52px, 6vw, 96px); }
+  .shelf ul { display: grid; gap: clamp(30px, 3.4vw, 60px) clamp(18px, 2.2vw, 36px); margin-top: 22px; }
+  .shelf .wide { grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); }
+  .shelf .tall { grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); }
+  .shelf li { scroll-margin-top: 24px; }
+  .shelf a { display: block; text-decoration: none; }
+  .pic { position: relative; display: block; overflow: hidden; border-radius: 10px; background: var(--wall); }
+  .wide .pic { aspect-ratio: 16 / 9; } .tall .pic { aspect-ratio: 9 / 16; }
+  .pic :global(img), .pic :global(canvas) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .t { display: inline-block; margin-top: 14px; font-weight: 800; font-stretch: 80%; font-size: clamp(26px, 2.1vw, 34px); line-height: 1.05; text-decoration: underline transparent; text-underline-offset: 6px; text-decoration-thickness: 3px; transition: text-decoration-color .3s; }
+  a:hover .t, a:focus-visible .t { text-decoration-color: currentColor; }
+  .shelf p { margin-top: 4px; }
+  @media (max-width: 560px) { .shelf .tall { grid-template-columns: 1fr 1fr; } }
+</style>
+<script>
+  import '../scripts/fly';
+  import '../scripts/index';
+</script>

@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../data/site';
+---
+<Base title="Page not found, Sid Doshi" description="This page doesn’t exist." ask={false}>
+  <section class="wrap"><h1 class="big h1">Nothing in here</h1><p class="lead">I opened this one up and it was empty.</p><a class="btn" href={url('work/')}>See the work</a></section>
+</Base>
+<style>section { min-height: 100svh; display: grid; align-content: center; justify-items: start; gap: 28px; padding-bottom: 120px; } h1 { color: var(--knit); }</style>

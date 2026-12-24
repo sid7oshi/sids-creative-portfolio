@@ -1,0 +1,33 @@
+---
+/* One dialog for every film. YouTube loads only after a click. */
+---
+<dialog class="player" data-player aria-labelledby="player-title">
+  <div class="screen"></div>
+  <div class="about">
+    <div>
+      <h2 id="player-title" class="big h3"></h2>
+      <p></p>
+    </div>
+    <div class="acts">
+      <button class="btn" data-next type="button">Next film</button>
+      <button class="close" data-close type="button" autofocus>Close</button>
+    </div>
+  </div>
+</dialog>
+<style is:global>
+  .player { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: clamp(12px, 2.4vw, 36px) var(--pad); border: 0; background: var(--ink); color: var(--white); overflow: auto; }
+  .player[open] { display: flex; flex-direction: column; gap: clamp(16px, 2vw, 28px); animation: doors .55s var(--door); }
+  .player::backdrop { background: var(--ink); }
+  .player .screen { flex: 1 1 0; min-height: 300px; display: grid; place-items: center; container-type: size; }
+  .player .screen > * { border: 0; border-radius: 10px; background: #000; aspect-ratio: 16 / 9; width: min(100cqw, 100cqh * 16 / 9); height: auto; }
+  .player .screen.tall > * { aspect-ratio: 9 / 16; width: min(100cqw, 100cqh * 9 / 16); }
+  .player .about { display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: end; justify-content: space-between; }
+  .player .about p { max-width: 38em; margin-top: 6px; }
+  .player .acts { display: flex; gap: 12px; }
+  .player .close { min-height: 60px; padding: 5px 26px 0; background: none; border: 3px solid var(--lamp); border-radius: 999px; font-weight: 800; cursor: pointer; font-size: clamp(20px, 1.6vw, 26px); }
+  html:has(.player[open]) { overflow: hidden; }
+  html:has(.player[open]) .dock { display: none; }
+</style>
+<script>
+  import '../scripts/player';
+</script>

@@ -1,0 +1,191 @@
+---
+import Base from '../layouts/Base.astro';
+import { url, kinds, links } from '../data/site';
+const opener = [['lavish', 'wide'], ['deira', 'tall'], ['kurukshetra', 'wide'], ['phones', 'tall']];
+const story = [
+  'When I was ten, I took apart my friend’s computer.',
+  'It didn’t go back together.',
+  'YouTube taught me how to fix it. I’ve been opening things ever since.',
+  'So I signed up for computer science. Then I moved to film.',
+  'Now I shoot, I edit, and I write the software in between.',
+];
+const parts = [['Camera', 35, 12], ['Colour', 72, 7], ['Edit', 78, 38], ['Sound', 74, 76], ['Motion', 5, 39], ['Code', 8, 66]];
+const past = [
+  ['2023 to 2027', 'FLAME University', 'BBA in Film and Television Management, with Entrepreneurship. I started in computer science and switched. I’m in my final year.'],
+  ['2024 to now', 'Stealth Studio', 'My own studio. Ads, brand films, podcasts, events, and a documentary about solar power in rural Rajasthan. Nine client websites too.'],
+  ['2025', 'VizYug', 'Brand films, TV spots, weddings and live sport. I began as on-set support and ended up running shot lists and directing sequences.'],
+  ['2024', 'Nabla Infotech', 'Data science intern. I worked on the systems that help people find something to watch.'],
+  ['2023', 'PSYCAT-pro', 'I redesigned the website for their HR product. It helped sales grow by 21%.'],
+];
+const jsonld = { '@context': 'https://schema.org', '@type': 'Person', name: 'Siddharth Doshi', alternateName: 'Sid Doshi', jobTitle: 'Filmmaker and video editor', url: new URL(url(''), Astro.site).href, image: new URL(url('img/og.jpg'), Astro.site).href, email: links.email, address: { '@type': 'PostalAddress', addressLocality: 'Pune', addressCountry: 'IN' }, alumniOf: { '@type': 'CollegeOrUniversity', name: 'FLAME University' }, knowsAbout: kinds.map((k) => k.name), sameAs: [links.youtube, links.knockon, links.instagram, links.linkedin, links.github] };
+---
+<Base title="Sid Doshi, filmmaker and video editor in Pune" description="Sid Doshi shoots films, edits video and builds the software that helps him do both. Cinematography, video editing, faceless video and social media, from Pune, India." jsonld={jsonld}>
+  <Fragment slot="head">
+    <link rel="preload" as="image" type="image/webp" href={url('img/sid-817.webp')} imagesrcset={`${url('img/sid-520.webp')} 520w, ${url('img/sid-817.webp')} 817w`} imagesizes="(max-width: 700px) 92vw, 46vw" />
+    <script is:inline>
+      try {
+        if (!sessionStorage.opened && !matchMedia('(prefers-reduced-motion: reduce)').matches && !location.hash && !scrollY) document.documentElement.classList.add('opening');
+        sessionStorage.opened = 1;
+      } catch (e) {}
+    </script>
+  </Fragment>
+
+  <section class="hero">
+    <h1 class="name big" aria-label="Sid Doshi"><span class="sid" aria-hidden="true">SID</span><span class="doshi" aria-hidden="true">DOSHI</span></h1>
+    <div class="frames" aria-hidden="true">
+      {opener.map(([id, shape]) => <img class={shape} src={url(`stills/${id}-0.webp`)} alt="" width={shape === 'wide' ? 320 : 200} height={shape === 'wide' ? 180 : 356} />)}
+    </div>
+    <img class="me" src={url('img/sid-817.webp')} srcset={`${url('img/sid-520.webp')} 520w, ${url('img/sid-817.webp')} 817w`} sizes="(max-width: 700px) 92vw, 46vw" width="817" height="1182" alt="Sid, smiling, in a pale blue cable-knit sweater" fetchpriority="high" />
+    <div class="say">
+      <p class="lead">I make films, and the software that helps me make them.</p>
+      <a class="btn" href={url('work/')}>See the work</a>
+    </div>
+  </section>
+
+  <section class="story light" aria-label="My story" data-story data-frames={url('pc/')}>
+    <div class="stage">
+      <canvas width="1200" height="1128" role="img" aria-label="A beige desktop computer that comes apart, goes back together, and comes apart again as you scroll"></canvas>
+      <ol class="lines">
+        {story.map((s, i) => <li class="big h2" class:list={{ on: i === 0 }}>{s}</li>)}
+      </ol>
+      <ul class="parts" aria-label="What was inside">
+        {parts.map(([name, x, y]) => <li class="big" style={`left:${x}%;top:${y}%`}>{name}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="offer dark section" aria-labelledby="offer">
+    <h2 id="offer" class="lead wrap">What I can do for you</h2>
+    <ul>
+      {kinds.map((k) => (
+        <li>
+          <a class="open" href={url(`work/#${k.id}`)} data-open>
+            <span class="word big" aria-label={k.name}>
+              <span aria-hidden="true">{k.a}</span>
+              <span class="gap" aria-hidden="true"><img src={url(`posters/${k.film}.webp`)} data-clip={url(`clips/${k.film}.mp4`)} loading="lazy" alt="" /></span>
+              <span aria-hidden="true">{k.b}</span>
+            </span>
+            <span class="lead">{k.line}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="past light section wrap" aria-labelledby="past">
+    <h2 id="past" class="big h2">How I got here</h2>
+    <ul>
+      {past.map(([when, where, what]) => (
+        <li><p class="when">{when}</p><h3 class="big h3">{where}</h3><p>{what}</p></li>
+      ))}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  /* ---------- hero: the name opens, and I'm what is inside ---------- */
+  .hero { --f: 26.2vw; --gap: 20vw; --mid: 38.4vw; --line: min(50%, 100% - 318px - var(--f) * .33); position: relative; height: 100svh; min-height: 560px; max-height: 1200px; overflow: clip; background: var(--wall); isolation: isolate; }
+  .name { position: absolute; inset: 0; color: var(--knit); }
+  .name span { position: absolute; top: calc(var(--line) - var(--f) * .5); font-size: var(--f); line-height: 1; letter-spacing: -.02em; white-space: nowrap; }
+  .sid { right: calc(100% - var(--mid) + var(--gap) / 2); transform-origin: 100% 45%; }
+  .doshi { left: calc(var(--mid) + var(--gap) / 2); transform-origin: 0 45%; }
+  .me { position: absolute; z-index: 2; bottom: 0; left: var(--mid); translate: -47% 0; height: min(92%, 66vw); width: auto; max-width: none; }
+  .say { position: absolute; z-index: 3; left: 64vw; right: var(--pad); bottom: 108px; display: grid; justify-items: start; gap: 20px; }
+  .say p { max-width: 13.5em; font-weight: 600; }
+  .frames { position: absolute; z-index: 1; top: var(--line); left: var(--mid); translate: -50% -56%; width: max-content; display: flex; gap: .7vw; align-items: center; opacity: 0; pointer-events: none; }
+  .frames img { height: 9.4vw; width: auto; }
+  .frames .tall { height: 13vw; }
+  .frames img:nth-child(odd) { margin-top: 3vw; }
+  .frames img:nth-child(even) { margin-bottom: 3vw; }
+
+  :global(.opening) .sid { animation: sid 2.3s both; }
+  :global(.opening) .doshi { animation: doshi 2.3s both; }
+  :global(.opening) .frames { opacity: 1; left: 46.1vw; }
+  :global(.opening) .frames img { animation: frame 2.3s both; animation-delay: calc(var(--i, 0) * 70ms); }
+  :global(.opening) .frames img:nth-child(2) { --i: 1; } :global(.opening) .frames img:nth-child(3) { --i: 2; } :global(.opening) .frames img:nth-child(4) { --i: 3; }
+  :global(.opening) .me { animation: rise 1s var(--ease) 1.45s both; }
+  :global(.opening) .say { animation: arrive .7s var(--ease) 2s both; }
+  :global(.opening .dock) { animation: arrive .7s var(--ease) 2.1s both; }
+  /* closed: both halves shrink to 34% and meet in the centre. open: they part around four frames of my work. */
+  @keyframes sid {
+    0%, 12% { transform: translateX(16.9vw) scale(.34); animation-timing-function: var(--door); }
+    40%, 60% { transform: translateX(-8.5vw) scale(.34); animation-timing-function: var(--door); }
+    100% { transform: none; }
+  }
+  @keyframes doshi {
+    0%, 12% { transform: translateX(-1.5vw) scale(.34); animation-timing-function: var(--door); }
+    40%, 60% { transform: translateX(23.9vw) scale(.34); animation-timing-function: var(--door); }
+    100% { transform: none; }
+  }
+  @keyframes frame { 0%, 12% { transform: scale(0); animation-timing-function: var(--door); } 40%, 60% { transform: none; animation-timing-function: var(--door); } 78%, 100% { transform: scale(0); } }
+  @keyframes rise { from { transform: translateY(101%); } to { transform: none; } }
+  @keyframes arrive { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+
+  @media (max-width: 700px), (max-aspect-ratio: 1) {
+    .hero { --mid: 50vw; }
+    :global(.opening) .frames { left: 50vw; }
+    .name { display: contents; }
+    .name span { left: 0; right: 0; text-align: center; transform-origin: 50% 50%; pointer-events: none; }
+    .sid { --f: min(76vw, 37svh); top: 0 !important; z-index: 0; }
+    .doshi { --f: min(51vw, 25svh); top: auto !important; bottom: 206px; z-index: 3; color: var(--white); }
+    .me { height: 81svh; translate: -48% 0; }
+    .hero::after { content: ''; position: absolute; z-index: 2; inset: auto 0 0; height: 330px; background: linear-gradient(transparent, var(--wall) 56%); }
+    .say { left: var(--pad); bottom: 96px; justify-items: stretch; gap: 16px; }
+    .say p { max-width: none; }
+    .frames img { height: 15vw; } .frames .tall { height: 23vw; }
+    :global(.opening) .sid { animation-name: sid-m; } :global(.opening) .doshi { animation-name: doshi-m; }
+    @keyframes sid-m { 0%, 12% { transform: translateY(25svh) scale(.5); animation-timing-function: var(--door); } 40%, 60% { transform: translateY(15svh) scale(.5); animation-timing-function: var(--door); } 100% { transform: none; } }
+    @keyframes doshi-m { 0%, 12% { transform: translateY(-9svh) scale(.74); color: var(--knit); animation-timing-function: var(--door); } 40%, 60% { transform: translateY(5svh) scale(.74); color: var(--knit); animation-timing-function: var(--door); } 100% { transform: none; } }
+  }
+
+  /* ---------- story ---------- */
+  .story { height: 620svh; }
+  .stage { position: sticky; top: 0; height: 100svh; overflow: clip; }
+  .stage canvas { position: absolute; right: 1vw; top: 50%; translate: 0 -52%; width: auto; height: min(96svh, 62vw); }
+  .lines li { position: absolute; left: var(--pad); top: 50%; translate: 0 -54%; width: min(43vw, 9.6em); opacity: 0; transform: translateY(30px); transition: opacity .35s, transform .6s var(--ease); font-size: clamp(48px, 6.3vw, 118px); }
+  .lines li.on { opacity: 1; transform: none; transition-delay: .12s; }
+  .parts { position: absolute; right: 1vw; top: 50%; translate: 0 -52%; height: min(96svh, 62vw); aspect-ratio: 1200 / 1128; }
+  .parts li { position: absolute; font-size: clamp(26px, 2.5vw, 44px); padding: .24em .4em .1em; background: var(--wall); color: var(--pale); border-radius: 6px; scale: 0; transition: scale .5s var(--ease); transition-delay: calc(var(--n, 0) * 60ms); }
+  .parts li:nth-child(2) { --n: 1; } .parts li:nth-child(3) { --n: 2; } .parts li:nth-child(4) { --n: 3; } .parts li:nth-child(5) { --n: 4; } .parts li:nth-child(6) { --n: 5; }
+  .story.inside .parts li { scale: 1; }
+  @media (max-width: 700px), (max-aspect-ratio: 1) {
+    .stage canvas, .parts { right: 50%; translate: 50% 0; top: auto; bottom: 64px; width: min(124vw, 66svh); height: auto; }
+    .parts { width: min(100vw, 66svh); }
+    .lines li { top: max(28px, 4svh); translate: 0 0; width: calc(100vw - 2 * var(--pad)); font-size: clamp(44px, 13.4vw, 92px); }
+    .parts li { font-size: 24px; }
+  }
+
+  /* ---------- what I do: each word opens ---------- */
+  .offer { overflow: clip; }
+  .offer h2 { font-weight: 600; margin-bottom: clamp(24px, 3vw, 48px); }
+  .offer li + li { border-top: 2px solid rgb(170 185 230 / .22); }
+  .open { display: grid; gap: 6px 40px; padding: clamp(20px, 2.2vw, 36px) var(--pad) clamp(16px, 1.8vw, 28px); text-decoration: none; }
+  .word { display: flex; align-items: center; font-size: clamp(54px, 11vw, 190px); color: var(--knit); white-space: nowrap; transition: color .3s; line-height: .92; }
+  .gap { width: 0; height: .74em; margin: -.1em 0 0; overflow: hidden; border-radius: 8px; transition: width .7s var(--door), margin .7s var(--door); display: grid; place-items: center; }
+  .gap :global(img), .gap :global(canvas) { grid-area: 1 / 1; width: 1.32em; max-width: none; height: .74em; object-fit: cover; }
+  [href$='video-editing'] .word > :last-child, [href$='faceless-video'] .word > :last-child, [href$='social-media'] .word > :last-child { margin-left: .2em; }
+  .open.is-open .gap { width: 1.32em; margin-inline: .12em .08em; }
+  .open.is-open .word > :last-child { margin-left: 0; }
+  .word > :last-child { transition: margin .7s var(--door); }
+  .open.is-open .word { color: var(--lamp); }
+  @media (max-width: 700px) { .word { font-size: clamp(44px, 13.6vw, 92px); } .gap :global(img), .gap :global(canvas) { width: .9em; } .open.is-open .gap { width: .9em; } }
+
+  /* ---------- how I got here ---------- */
+  .past h2 { margin-bottom: clamp(40px, 6vw, 100px); }
+  .past li { display: grid; gap: 8px 40px; padding-block: clamp(26px, 2.6vw, 42px); border-top: 3px solid var(--wall); }
+  .past .when { font-weight: 700; }
+  @media (min-width: 900px) { .past li { grid-template-columns: 2fr 4fr 6fr; align-items: baseline; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .story { height: auto; }
+    .stage { position: static; height: auto; padding: 96px var(--pad); }
+    .stage canvas { position: static; translate: none; height: auto; width: min(100%, 760px); }
+    .lines li { position: static; opacity: 1; transform: none; translate: none; width: auto; margin-top: 40px; }
+    .parts { position: static; height: auto; translate: none; display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+    .parts li { position: static; scale: 1; }
+  }
+</style>
+
+<script>
+  import '../scripts/home';
+</script>
