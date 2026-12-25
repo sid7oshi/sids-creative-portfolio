@@ -2,7 +2,7 @@
 
 The portfolio of Sid Doshi, filmmaker and video editor in Pune. Four pages: Home, Work, Experiments, Contact.
 
-**Live:** https://sid7oshi.github.io/sids-creative-portfolio/
+**Live:** https://sid7oshi.vercel.app
 
 ## The idea
 
@@ -47,7 +47,9 @@ GitHub runs the same tests in Safari's engine (iPhone and Mac) and Firefox on ev
 
 ## Deploy
 
-Every push to `main` runs the tests and then publishes to GitHub Pages. The same repo works on Vercel with no settings: import it and deploy.
+The main address is https://sid7oshi.vercel.app. Publish to it with `npx vercel@latest deploy --prod`.
+
+Every push to `main` runs the tests and then updates a second copy at https://sid7oshi.github.io/sids-creative-portfolio/. That copy names the Vercel address as the original, so search engines list one site.
 
 ## Credits
 

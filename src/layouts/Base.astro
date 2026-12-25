@@ -6,7 +6,8 @@ interface Props { title: string; description: string; ask?: boolean; theme?: str
 const { title, description, ask = true, theme = '#3e0f12', jsonld } = Astro.props;
 const here = Astro.url.pathname.replace(/\/$/, '');
 const nav = [['Home', ''], ['Work', 'work'], ['Experiments', 'experiments'], ['Hire me', 'contact']];
-const canonical = new URL(Astro.url.pathname, Astro.site);
+// the GitHub Pages copy names the Vercel address as the original, so search engines list one site
+const canonical = new URL(Astro.url.pathname.replace(import.meta.env.BASE_URL, '/').replace(/^\/+/, '/'), 'https://sid7oshi.vercel.app');
 const og = new URL(url('img/og.jpg'), Astro.site);
 ---
 <!doctype html>
